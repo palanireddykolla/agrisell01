@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Seller Dashboard</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial,sans-serif;
+            background:#f4fff4;
+        }
+
+        /* HEADER */
+
+        header{
+            background:#228B22;
+            color:white;
+            padding:20px 40px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .logo{
+            font-size:30px;
+            font-weight:bold;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin-left:20px;
+            font-size:18px;
+        }
+
+        nav a:hover{
+            text-decoration:underline;
+        }
+
+        /* CONTAINER */
+
+        .container{
+            max-width:700px;
+            margin:40px auto;
+            background:white;
+            padding:30px;
+            border-radius:12px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        h1{
+            text-align:center;
+            color:#228B22;
+            margin-bottom:25px;
+        }
+
+        input, textarea{
+            width:100%;
+            padding:14px;
+            margin-bottom:15px;
+            border:1px solid #ccc;
+            border-radius:6px;
+            font-size:16px;
+        }
+
+        button{
+            width:100%;
+            padding:15px;
+            background:#228B22;
+            color:white;
+            border:none;
+            border-radius:6px;
+            font-size:18px;
+            cursor:pointer;
+            margin-bottom:10px;
+        }
+
+        button:hover{
+            background:#145214;
+        }
+
+        .photo-buttons{
+            display:flex;
+            gap:10px;
+            margin-bottom:15px;
+        }
+
+        .photo-buttons button{
+            width:50%;
+        }
+
+        #preview{
+            width:100%;
+            height:250px;
+            object-fit:cover;
+            border-radius:10px;
+            display:none;
+            margin-bottom:15px;
+            border:2px solid #228B22;
+        }
+
+        footer{
+            background:#333;
+            color:white;
+            text-align:center;
+            padding:20px;
+            margin-top:50px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">
+            AgriSell
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="vegetables.html">Buyer</a>
+            
+            <a href="contact.html">contact</a>
+            <a href="about.html">about as</a>
+        </nav>
+
+    </header>
+
+    <!-- MAIN CONTAINER -->
+
+    <div class="container">
+
+        <h1>Add Vegetable Details</h1>
+
+        <form id="sellerForm">
+
+            <!-- SELLER NAME -->
+
+            <input 
+                type="text"
+                id="sellerName"
+                placeholder="Seller Name"
+                required
+            >
+
+            <!-- PHONE -->
+
+            <input 
+                type="tel"
+                id="phone"
+                placeholder="Phone Number"
+                required
+            >
+
+            <!-- LOCATION -->
+
+            <button 
+                type="button"
+                onclick="getLocation()"
+            >
+                Get Current Location
+            </button>
+
+            <input 
+                type="text"
+                id="location"
+                placeholder="Seller Location"
+                required
+            >
+
+            <!-- VEGETABLE -->
+
+            <input 
+                type="text"
+                id="vegetable"
+                placeholder="Vegetable Name"
+                required
+            >
+
+            <!-- PRICE -->
+
+            <input 
+                type="number"
+                id="price"
+                placeholder="Price per kg"
+                required
+            >
+
+            <!-- QUANTITY -->
+
+            <input 
+                type="number"
+                id="quantity"
+                placeholder="Available Quantity"
+                required
+            >
+
+            <!-- PHOTO OPTIONS -->
+
+            <label>
+                <b>Vegetable Photo</b>
+            </label>
+
+            <div class="photo-buttons">
+
+                <!-- LIVE CAMERA -->
+
+                <input 
+                    type="file"
+                    id="cameraImage"
+                    accept="image/*"
+                    capture="environment"
+                    style="display:none"
+                    onchange="previewImage(event)"
+                >
+
+                <button 
+                    type="button"
+                    onclick="document.getElementById('cameraImage').click()"
+                >
+                    Take photo
+                </button>
+
+                <!-- UPLOAD PHOTO -->
+
+                <input 
+                    type="file"
+                    id="uploadImage"
+                    accept="image/*"
+                    style="display:none"
+                    onchange="previewImage(event)"
+                >
+
+                <button 
+                    type="button"
+                    onclick="document.getElementById('uploadImage').click()"
+                >
+                    Upload Photo
+                </button>
+
+            </div>
+
+            <!-- IMAGE PREVIEW -->
+
+            <img id="preview">
+
+            <!-- DESCRIPTION -->
+
+            <textarea 
+                id="description"
+                rows="4"
+                placeholder="Description"
+                required></textarea>
+
+            <!-- SUBMIT -->
+
+            <button type="submit">
+                Add Vegetable
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 AgriSell Seller Dashboard
+        </p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        let selectedImage = "";
+
+        // IMAGE PREVIEW
+
+        function previewImage(event){
+
+            let file = event.target.files[0];
+
+            if(file){
+
+                let reader = new FileReader();
+
+                reader.onload = function(){
+
+                    selectedImage = reader.result;
+
+                    document
+                    .getElementById("preview")
+                    .src = selectedImage;
+
+                    document
+                    .getElementById("preview")
+                    .style.display = "block";
+                };
+
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // GET CURRENT LOCATION
+
+        function getLocation(){
+
+            if(navigator.geolocation){
+
+                navigator.geolocation.getCurrentPosition(
+
+                    function(position){
+
+                        let latitude =
+                            position.coords.latitude;
+
+                        let longitude =
+                            position.coords.longitude;
+
+                        document
+                        .getElementById("location")
+                        .value =
+                            latitude + "," + longitude;
+                    },
+
+                    function(){
+
+                        alert(
+                            "Unable to fetch location"
+                        );
+                    }
+
+                );
+
+            }else{
+
+                alert(
+                    "Geolocation not supported"
+                );
+            }
+        }
+
+        // ADD VEGETABLE
+
+        document
+        .getElementById("sellerForm")
+        .addEventListener("submit", function(e){
+
+            e.preventDefault();
+
+            if(selectedImage === ""){
+
+                alert(
+                    "Please take or upload vegetable photo"
+                );
+
+                return;
+            }
+
+            let vegetableData = {
+
+                seller:
+                    document.getElementById("sellerName").value,
+
+                phone:
+                    document.getElementById("phone").value,
+
+                location:
+                    document.getElementById("location").value,
+
+                vegetable:
+                    document.getElementById("vegetable").value,
+
+                price:
+                    document.getElementById("price").value,
+
+                quantity:
+                    document.getElementById("quantity").value,
+
+                description:
+                    document.getElementById("description").value,
+
+                image:
+                    selectedImage
+            };
+
+            // GET OLD PRODUCTS
+
+            let vegetables =
+                JSON.parse(localStorage.getItem("vegetables")) || [];
+
+            // ADD NEW PRODUCT
+
+            vegetables.push(vegetableData);
+
+            // SAVE
+
+            localStorage.setItem(
+                "vegetables",
+                JSON.stringify(vegetables)
+            );
+
+            alert(
+                "Vegetable Added Successfully"
+            );
+
+            // OPEN VEGETABLE PAGE
+
+            window.location.href =
+                "vegetables.html";
+
+        });
+
+    </script>
+
+</body>
+</html>

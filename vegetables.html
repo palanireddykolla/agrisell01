@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vegetables Marketplace</title>
+
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+
+        body{
+            font-family:Arial,sans-serif;
+            background:#f4fff4;
+        }
+
+        header{
+            background:#228B22;
+            color:white;
+            padding:20px 40px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .logo{
+            font-size:30px;
+            font-weight:bold;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin-left:20px;
+            font-size:18px;
+        }
+
+        .container{
+            padding:40px;
+        }
+
+        h1{
+            text-align:center;
+            color:#228B22;
+            margin-bottom:30px;
+        }
+
+        .search-box{
+            text-align:center;
+            margin-bottom:40px;
+        }
+
+        .search-box input{
+            width:60%;
+            padding:15px;
+            border:2px solid #228B22;
+            border-radius:8px;
+            font-size:18px;
+        }
+
+        .products{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+            gap:30px;
+        }
+
+        .product-card{
+            background:white;
+            border-radius:12px;
+            overflow:hidden;
+            box-shadow:0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .product-card img{
+            width:100%;
+            height:220px;
+            object-fit:cover;
+        }
+
+        .card-body{
+            padding:20px;
+        }
+
+        .product-card h2{
+            color:#228B22;
+            margin-bottom:10px;
+        }
+
+        .price{
+            font-size:22px;
+            color:#145214;
+            margin-bottom:10px;
+        }
+
+        .seller{
+            font-weight:bold;
+            margin-bottom:8px;
+        }
+
+        .map-btn{
+            display:block;
+            background:#4285F4;
+            color:white;
+            text-align:center;
+            padding:12px;
+            border-radius:8px;
+            text-decoration:none;
+            margin:10px 0;
+        }
+
+        button{
+            width:100%;
+            padding:14px;
+            background:#228B22;
+            color:white;
+            border:none;
+            border-radius:6px;
+            font-size:18px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#145214;
+        }
+
+        #contactBox{
+            display:none;
+            position:fixed;
+            bottom:20px;
+            left:50%;
+            transform:translateX(-50%);
+            background:white;
+            padding:20px;
+            border-radius:12px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.3);
+            width:320px;
+            text-align:center;
+            z-index:1000;
+        }
+
+        #contactBox h2{
+            margin-bottom:20px;
+            color:#228B22;
+        }
+
+        #contactBox a{
+            display:block;
+            padding:14px;
+            margin:10px 0;
+            text-decoration:none;
+            color:white;
+            border-radius:8px;
+            font-size:18px;
+        }
+
+        .call-btn{
+            background:#228B22;
+        }
+
+        .chat-btn{
+            background:#25D366;
+        }
+
+        .close-btn{
+            background:#777;
+        }
+
+        footer{
+            background:#333;
+            color:white;
+            text-align:center;
+            padding:20px;
+            margin-top:50px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">AgriSell</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="vegetables.html">Buyer</a>
+        <a href="seller.html">Seller</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <h1>Available Vegetables</h1>
+
+    <div class="search-box">
+        <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="Search vegetables..."
+            onkeyup="searchVegetables()"
+        >
+    </div>
+
+    <div class="products" id="productsContainer"></div>
+
+</div>
+
+<div id="contactBox">
+
+    <h2 id="selectedProduct"></h2>
+
+    <a id="callBtn" class="call-btn">
+        Call Seller
+    </a>
+
+    <a id="chatBtn" class="chat-btn">
+        Chat on WhatsApp
+    </a>
+
+    <button class="close-btn" onclick="closeOptions()">
+        Close
+    </button>
+
+</div>
+
+<footer>
+    <p>© 2026 AgriSell Marketplace</p>
+</footer>
+
+<script>
+let vegetables =
+    JSON.parse(localStorage.getItem("vegetables")) || [];
+
+let container =
+    document.getElementById("productsContainer");
+
+if(vegetables.length === 0){
+    container.innerHTML = "<h2>No vegetables added yet</h2>";
+}else{
+    vegetables.forEach(function(item){
+
+        container.innerHTML += `
+            <div class="product-card">
+
+                <img src="${item.image}">
+
+                <div class="card-body">
+
+                    <h2>${item.vegetable}</h2>
+
+                    <p class="price">₹${item.price} / kg</p>
+
+                    <p class="seller">Seller: ${item.seller}</p>
+
+                    <p><b>Quantity:</b> ${item.quantity} kg</p>
+
+                    <a 
+                        href="https://maps.google.com/?q=${item.location}"
+                        target="_blank"
+                        class="map-btn"
+                    >
+                        Open Location
+                    </a>
+
+                    <p>${item.description}</p>
+
+                    <br>
+
+                    <button onclick="showOptions('${item.vegetable}','${item.phone}')">
+                        Interested
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+    });
+}
+
+function showOptions(product, phone){
+
+    document.getElementById("contactBox").style.display = "block";
+
+    document.getElementById("selectedProduct").textContent = product;
+
+    document.getElementById("callBtn").href =
+        "tel:+91" + phone;
+
+    document.getElementById("chatBtn").href =
+        "https://wa.me/91" +
+        phone +
+        "?text=Hello, I am interested in buying " +
+        product;
+}
+
+function closeOptions(){
+    document.getElementById("contactBox").style.display = "none";
+}
+
+function searchVegetables(){
+
+    let input =
+        document.getElementById("searchInput").value.toLowerCase();
+
+    let cards =
+        document.getElementsByClassName("product-card");
+
+    for(let i = 0; i < cards.length; i++){
+
+        let title =
+            cards[i].getElementsByTagName("h2")[0];
+
+        let text =
+            title.textContent || title.innerText;
+
+        if(text.toLowerCase().indexOf(input) > -1){
+            cards[i].style.display = "";
+        }else{
+            cards[i].style.display = "none";
+        }
+    }
+}
+</script>
+
+</body>
+</html>

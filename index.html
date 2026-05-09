@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AgriSell</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial,sans-serif;
+            background:#f4fff4;
+        }
+
+        /* SPLASH SCREEN */
+
+        #splash{
+            position:fixed;
+            width:100%;
+            height:100vh;
+            background:#228B22;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            color:white;
+            z-index:9999;
+        }
+
+        #splash img{
+            width:150px;
+            margin-bottom:20px;
+        }
+
+        #splash h1{
+            font-size:48px;
+        }
+
+        /* MAIN PAGE */
+
+        #mainContent{
+            display:none;
+            min-height:100vh;
+        }
+
+        /* HEADER */
+
+        header{
+            background:#228B22;
+            padding:20px 40px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            color:white;
+        }
+
+        .logo{
+            font-size:32px;
+            font-weight:bold;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin-left:25px;
+            font-size:20px;
+        }
+
+        nav a:hover{
+            text-decoration:underline;
+        }
+
+        /* HERO SECTION */
+
+        .hero{
+            text-align:center;
+            padding:120px 20px;
+        }
+
+        .hero h1{
+            font-size:50px;
+            color:#228B22;
+            margin-bottom:20px;
+        }
+
+        .hero p{
+            font-size:22px;
+            margin-bottom:40px;
+        }
+
+        .btn{
+            display:inline-block;
+            background:#228B22;
+            color:white;
+            padding:18px 35px;
+            margin:15px;
+            text-decoration:none;
+            border-radius:8px;
+            font-size:22px;
+        }
+
+        .btn:hover{
+            background:#145214;
+        }
+
+        /* FEATURES */
+
+        .features{
+            display:flex;
+            justify-content:center;
+            flex-wrap:wrap;
+            gap:30px;
+            padding:50px 20px;
+        }
+
+        .feature-box{
+            background:white;
+            width:300px;
+            padding:30px;
+            border-radius:12px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.1);
+            text-align:center;
+        }
+
+        .feature-box h2{
+            color:#228B22;
+            margin-bottom:15px;
+        }
+
+        /* FOOTER */
+
+        footer{
+            background:#333;
+            color:white;
+            text-align:center;
+            padding:20px;
+            margin-top:50px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SPLASH SCREEN -->
+
+    <div id="splash">
+
+        <img src="https://cdn-icons-png.flaticon.com/512/2909/2909763.png">
+
+        <h1>AgriSell</h1>
+
+        <p>Connecting Farmers & Buyers</p>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+
+    <div id="mainContent">
+
+        <!-- HEADER -->
+
+        <header>
+
+            <div class="logo">
+                AgriSell
+            </div>
+
+            <nav>
+                <a href="about.html">about as</a>
+                <a href="vegetables.html">Buyer</a>
+                <a href="seller.html">Seller</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+        </header>
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <h1>Welcome to AgriSell</h1>
+
+            <p>
+                Buy and Sell Farm Products Directly
+            </p>
+
+            <a href="vegetables.html" class="btn">
+                Buyer
+            </a>
+
+            <a href="seller.html" class="btn">
+                Seller
+            </a>
+
+        </section>
+
+        <!-- FEATURES -->
+
+        <section class="features">
+
+            <div class="feature-box">
+                <h2>Fresh Products</h2>
+
+                <p>
+                    Buy vegetables and fruits directly from farmers.
+                </p>
+            </div>
+
+            <div class="feature-box">
+                <h2>Bulk Orders</h2>
+
+                <p>
+                    Best platform for distributors and wholesalers.
+                </p>
+            </div>
+
+            <div class="feature-box">
+                <h2>Fast Delivery</h2>
+
+                <p>
+                    Quick delivery from nearby farms.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <p>
+                © 2026 AgriSell | Farmers & Buyers Marketplace
+            </p>
+
+        </footer>
+
+    </div>
+
+    <script>
+
+        // SPLASH SCREEN FOR 3 SECONDS
+
+        setTimeout(function(){
+
+            document
+            .getElementById("splash")
+            .style.display = "none";
+
+            document
+            .getElementById("mainContent")
+            .style.display = "block";
+
+        },3000);
+
+    </script>
+
+</body>
+</html>
